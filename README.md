@@ -1,75 +1,157 @@
-# React + TypeScript + Vite
+﻿ 
+## TypeScript Exercise 7
+ 
+  
+  ## Developer Name: Eng Abdirahman Ai
+  
+  ***
+  
+  ## Group A
+  
+  ***
+  
+  [GitHub Link](https://github.com/engai2025/Exercise_07_typeScript)
+  
+  ***
+  ## Code
+  ## Welcome.tsx 
+  ***
+  ```typeScript
+ 
+  
+ interface WelcomeProps {
+    username: string;
+    isPremium: boolean;
+}
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+function Welcome({ username, isPremium }: WelcomeProps) {
+    return (
+        <div>
+            {isPremium ? (
+                <h1>Welcome back, premium user, {username}!</h1>
+            ) : (
+                <h1>Welcome, guest</h1>
+            )}
+        </div>
+    );
+}
 
-Currently, two official plugins are available:
+export default Welcome
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+ 
 
-## React Compiler
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+  ```
+  ***
+ 
+## ProductCard.tsx 
+  ***
+  ```typeScript
 
-Note: This will impact Vite dev & build performances.
+  interface ProductProps {
+    name: string;
+    price: number;
+    description?: string;  
+}
 
-## Expanding the ESLint configuration
+function ProductCard({ name, price, description }: ProductProps) {
+    return (
+        <div style={{ border: "1px solid #ccc", padding: "10px" }}>
+            <h2>{name}</h2>
+            <p>Price: ${price}</p>
+            {description && <p>Description: {description}</p>}
+        </div>
+    );
+}
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+export default ProductCard
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+***
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+  ## ProductCardWithType.tsx 
+  ***
+  ```typeScript
+  
+type ProductCardTypeProps = {
+    name: string;
+    price: number;
+    description?: string;
+};
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+function ProductCardWithType({ name, price, description }: ProductCardTypeProps) {
+    return (
+        <div>
+            <h2>{name}</h2>
+            <p>Price: ${price}</p>
+            {description && <p>{description}</p>}
+        </div>
+    );
+}
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+export default ProductCardWithType
 ```
+***
+
+  ## App.tsx 
+  ***
+  ```typeScript
+    import './App.css';
+import Welcome from './Welcome';
+import ProductCard from './ProductCard';
+
+export default function App() {
+  return (
+    <>
+      <Welcome username="Eng Omar Tood" isPremium={true} />
+      <Welcome username="GuestUser" isPremium={false} />
+
+      <ProductCard name="Wireless Mouse" price={25.99} description="Silent clicks." />
+      <ProductCard name="Dugsiiye mentorship" price={79.99} />
+    </>
+  );
+}
+  ```
+  ***
+## Output 1
+  
+  ***
+ 
+  ![Output The Code](../src/result.png)
+ 
+ 
+   
+ 
+  ***
+
+
+
+
+ 
+ 
+  
+  ***
+  
+  ## Programming Language Used
+  
+  ***
+  
+  | Programming Language | Framework | Database |
+  |:--------------------|:----------|:---------|
+  |  TypeScript|         0  |       0 |
+  
+  ***
+  
+  ## Task
+  
+  - [x] Done
+  
+  
+
+
+
+
+
+ 
+
+
