@@ -117,7 +117,7 @@ export default function App() {
   
   ***
  
-  ![Output The Code](../src/result.png)
+  ![Output The Code](src/result.png)
  
  
    
